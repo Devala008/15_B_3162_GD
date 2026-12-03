@@ -1,0 +1,12 @@
+1.Pemrograman defensif perlu dilakukan sebelum pengurangan saldo agar data yang digunakan sudah dipastikan valid dan tidak 
+menyebabkan kesalahan pada proses penarikan. 
+Dengan melakukan pengecekan terlebih dahulu, program dapat mencegah nominal yang tidak valid atau penarikan melebihi saldo. 
+SaldoTidakCukupError juga membuat jenis kesalahan lebih spesifik sehingga dapat dibedakan dari error lainnya. 
+Penggunaan instanceof membantu program mengenali bahwa error tersebut merupakan SaldoTidakCukupError, sehingga penanganannya 
+bisa disesuaikan.
+
+2.Blok finally tetap dijalankan karena fungsi finally adalah memastikan kode di dalamnya tetap dieksekusi setelah proses try 
+atau catch, termasuk ketika terjadi error dan error tersebut di-re-throw. Pada proses re-throw, 
+digunakan throw error agar error asli tetap diteruskan ke bagian pemanggil tanpa mengubah objek, jenis, dan informasi error 
+tersebut. Jika menggunakan throw new Error(...), program akan membuat error baru sehingga informasi dari error asli 
+dapat hilang atau berubah.
